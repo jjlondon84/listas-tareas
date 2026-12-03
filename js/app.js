@@ -40,3 +40,19 @@ function agregarTarea() {
 }
 
 btnAgregar.addEventListener('click', agregarTarea);
+
+// ===== 4. Completar y eliminar (delegación de eventos) =====
+// Un solo listener en la lista atiende los botones de TODAS las tareas
+listaTareas.addEventListener('click', function (evento) {
+  const boton = evento.target;
+  const tarea = boton.closest('.tarea'); // el <li> al que pertenece el botón
+
+  if (boton.classList.contains('btn-completar')) {
+    tarea.classList.add('completada');
+    boton.disabled = true;
+  }
+
+  if (boton.classList.contains('btn-eliminar')) {
+    tarea.remove();
+  }
+});
